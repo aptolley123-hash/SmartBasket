@@ -310,6 +310,38 @@ main {
 
 }
 
+.demoBadge {
+
+  background: #fff7e6;
+
+  border: 1px solid #f0d48a;
+
+  color: #6b5310;
+
+  border-radius: 14px;
+
+  padding: 12px 16px;
+
+  margin: 0 0 20px;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+}
+
+.priceNote {
+
+  font-size: 13px;
+
+  color: var(--muted);
+
+  line-height: 1.5;
+
+  margin-top: 6px;
+
+}
+
 /* PRODUCTS */
 
 .sectionHead {
@@ -722,6 +754,16 @@ Search
 
 </div>
 
+<div class="demoBadge">
+
+<strong>Demo prices — not live supermarket prices</strong>
+
+<br>
+
+Prices shown are examples to show how SmartBasket will compare. Always check the supermarket's own site for the current price and pack size.
+
+</div>
+
 <section class="supermarketCard">
 
 <h3>Supermarkets we compare</h3>
@@ -736,7 +778,7 @@ Choose a supermarket to filter products, or leave All selected to compare every 
 
 <div class="notice">
 
-SmartBasket currently uses demonstration price data. Live supermarket pricing will require official retailer APIs, licensed data providers or affiliate integrations.
+Demo prices only — not live supermarket prices. Live pricing will require official retailer APIs, licensed data providers or affiliate integrations.
 
 </div>
 
@@ -765,6 +807,12 @@ SmartBasket currently uses demonstration price data. Live supermarket pricing wi
 <h2>Your basket</h2>
 
 <button class="close" onclick="closeBasket()">×</button>
+
+</div>
+
+<div class="demoBadge">
+
+<strong>Demo prices only — not live supermarket prices.</strong>
 
 </div>
 
@@ -804,7 +852,7 @@ Checkout
 
 <div class="small">
 
-Lowest demonstration price is highlighted.
+Lowest demo price is highlighted. These are not live supermarket prices.
 
 </div>
 
@@ -1104,6 +1152,10 @@ return;
 
 list.forEach(product => {
 
+const cheapest =
+
+getComparisonPrices(product)[0];
+
 const card =
 
 document.createElement("div");
@@ -1116,7 +1168,7 @@ card.innerHTML = `
 
 <div class="category">
 
-${product.category}
+${product.category} · Demo price
 
 </div>
 
@@ -1128,7 +1180,13 @@ ${product.name}
 
 <div class="price">
 
-From £${product.price.toFixed(2)}
+From £${cheapest.price.toFixed(2)} at ${cheapest.name}
+
+</div>
+
+<div class="priceNote">
+
+Demo price — check store for live price and pack size
 
 </div>
 
@@ -1154,7 +1212,7 @@ onclick="compareProduct(${product.id})"
 
 >
 
-Compare
+Compare demo prices
 
 </button>
 
@@ -1314,7 +1372,7 @@ ${product.name}
 
 <span class="small">
 
-£${product.price.toFixed(2)} each
+£${product.price.toFixed(2)} each (demo price)
 
 </span>
 
@@ -1362,7 +1420,7 @@ document
 
 .textContent =
 
-"Estimated total: £" +
+"Estimated demo total: £" +
 
 total.toFixed(2);
 
@@ -1472,7 +1530,7 @@ return `
 
 ${item.name}
 
-${best ? " – Best price" : ""}
+${best ? " – Lowest demo price" : ""}
 
 </strong>
 
@@ -1498,7 +1556,7 @@ onclick="openRetailer(
 
 >
 
-Check store
+Check live price at store
 
 </button>
 
